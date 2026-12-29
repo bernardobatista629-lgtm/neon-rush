@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Neon Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="Neon Rush game"></canvas>
+
+    <header class="topbar">
+      <button class="icon-btn" id="adminBtn" aria-label="Abrir painel administrativo">⚙</button>
+      <div class="score-stack">
+        <span class="label">DISTÂNCIA</span>
+        <strong id="score">00000</strong>
+      </div>
+      <div class="coin-pill"><span class="coin-mini"></span><strong id="coins">0</strong></div>
+    </header>
+
+    <section class="start-screen" id="startScreen">
+      <div class="logo">
+        <span>NEON</span>
+        <strong>RUSH</strong>
+      </div>
+      <p>Corra pelas trilhas do futuro</p>
+      <button class="play-btn" id="playBtn">JOGAR</button>
+      <div class="controls">← → mudar pista &nbsp;·&nbsp; ↑ pular &nbsp;·&nbsp; ↓ deslizar</div>
+    </section>
+
+    <section class="game-over hidden" id="gameOver">
+      <div class="game-over-card">
+        <p>FIM DA CORRIDA</p>
+        <strong id="finalScore">0 m</strong>
+        <button class="play-btn" id="retryBtn">TENTAR NOVAMENTE</button>
+      </div>
+    </section>
+
+    <aside class="admin-panel" id="adminPanel" aria-hidden="true">
+      <div class="admin-head">
+        <div>
+          <span>CONSOLE</span>
+          <h2>Painel Admin</h2>
+        </div>
+        <button class="icon-btn" id="closeAdmin" aria-label="Fechar painel">×</button>
+      </div>
+      <div class="admin-content">
+        <section>
+          <h3>Jogo</h3>
+          <label>Velocidade <output id="speedOut">1.0x</output>
+            <input id="speedInput" type="range" min="0.7" max="2" step="0.1" value="1">
+          </label>
+          <label>Frequência de obstáculos <output id="spawnOut">Normal</output>
+            <input id="spawnInput" type="range" min="1" max="3" step="1" value="2">
+          </label>
+        </section>
+        <section>
+          <h3>Economia</h3>
+          <label>Multiplicador de moedas <output id="coinOut">1x</output>
+            <input id="coinInput" type="range" min="1" max="5" step="1" value="1">
+          </label>
+        </section>
+        <section class="stats">
+          <h3>Estatísticas</h3>
+          <div><span>Melhor distância</span><strong id="bestDistance">0 m</strong></div>
+          <div><span>Total de moedas</span><strong id="totalCoins">0</strong></div>
+          <div><span>Corridas</span><strong id="runs">0</strong></div>
+        </section>
+        <button class="reset-btn" id="resetStats">ZERAR ESTATÍSTICAS</button>
+      </div>
+    </aside>
+
+    <div class="login-modal hidden" id="adminLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <form class="login-card" id="loginForm">
+        <button type="button" class="login-close" id="closeLogin" aria-label="Fechar">×</button>
+        <span class="login-kicker">ACESSO RESTRITO</span>
+        <h2 id="loginTitle">Painel administrativo</h2>
+        <label for="adminPassword">Senha</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite a senha" />
+        <p class="login-error" id="loginError">Senha incorreta</p>
+        <button class="login-submit" type="submit">ENTRAR</button>
+      </form>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
